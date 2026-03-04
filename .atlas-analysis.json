@@ -1,0 +1,88 @@
+{
+  "projectType": "saas",
+  "projectName": "EpiNeko",
+  "projectDescription": "A modern fullstack anime tracking and discovery platform with real-time progress tracking, social authentication, and visual browsing interface.",
+  "theme": "almond",
+  "primaryColor": "#FF6B9D",
+  "lightColor": "#FFB3D9",
+  "darkColor": "#D63384",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get Started",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["introduction", "features"]
+          },
+          {
+            "group": "Setup",
+            "pages": ["quickstart", "authentication", "configuration"]
+          }
+        ]
+      },
+      {
+        "tab": "Core Features",
+        "groups": [
+          {
+            "group": "User Features",
+            "pages": ["features/library-management", "features/anime-discovery", "features/profile-settings"]
+          },
+          {
+            "group": "Tracking",
+            "pages": ["features/watch-status", "features/progress-tracking", "features/scoring"]
+          }
+        ]
+      },
+      {
+        "tab": "Integration",
+        "groups": [
+          {
+            "group": "External Services",
+            "pages": ["integration/jikan-api", "integration/supabase"]
+          },
+          {
+            "group": "Database",
+            "pages": ["integration/database-schema", "integration/row-level-security"]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Architecture",
+            "pages": ["development/project-structure", "development/components", "development/services"]
+          },
+          {
+            "group": "Deployment",
+            "pages": ["development/environment-variables", "development/deployment"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time anime progress tracking with multiple status types (watching, completed, dropped, plan to watch)",
+    "Visual discovery interface with grid-based browsing and horizontal categories",
+    "Supabase authentication with social login support",
+    "Personal anime library with episode tracking and scoring",
+    "Integration with Jikan API v4 for comprehensive anime data",
+    "Responsive design optimized for desktop and mobile"
+  ],
+  "publicApiSurface": [
+    "getTopAnime(page?: number): Promise<JikanResponse<JikanAnime[]>>",
+    "searchAnime(query: string, page?: number): Promise<JikanResponse<JikanAnime[]>>",
+    "getAnimeById(id: number): Promise<JikanResponse<JikanAnime>>",
+    "getAnimeCharacters(id: number): Promise<JikanResponse<any[]>>",
+    "getAnimeEpisodes(id: number, page?: number): Promise<JikanResponse<JikanEpisode[]>>",
+    "addToLibrary(item: LibraryItem): Promise<LibraryItem>",
+    "removeFromLibrary(animeIdJikan: number): Promise<void>",
+    "updateLibraryItem(animeIdJikan: number, updates: Partial<LibraryItem>): Promise<LibraryItem>",
+    "getLibrary(): Promise<LibraryItem[]>",
+    "getLibraryItem(animeIdJikan: number): Promise<LibraryItem | null>",
+    "login(formData: FormData): Promise<void>",
+    "signup(formData: FormData): Promise<void>",
+    "signOut(): Promise<void>"
+  ]
+}
