@@ -1,80 +1,183 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: 'Quick Start'
+description: 'Get EpiNeko running locally in minutes'
+icon: 'rocket'
 ---
 
-## Get started in three steps
+## Get Started in 5 Minutes
 
-Get your documentation site running locally and make your first customization.
+Follow these steps to set up EpiNeko on your local machine and start tracking your anime collection.
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Clone the Repository">
+    Clone the EpiNeko repository and navigate to the project directory:
+    
+    ```bash
+    git clone https://github.com/devperez08/platform-list-anime.git
+    cd platform-list-anime
+    ```
+  </Step>
+
+  <Step title="Install Dependencies">
+    Install all required dependencies using your preferred package manager:
+    
+    <CodeGroup>
+    ```bash npm
+    npm install
+    ```
+    
+    ```bash yarn
+    yarn install
+    ```
+    
+    ```bash pnpm
+    pnpm install
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Set Up Environment Variables">
+    Create a `.env.local` file in the root directory with your Supabase credentials:
+    
+    ```bash
+    cp .env.example .env.local
+    ```
+    
+    Then add your Supabase project details:
+    
+    ```env .env.local
+    NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+    ```
+    
+    <Note>
+    You can get these values from your [Supabase project dashboard](https://app.supabase.com).
+    </Note>
+  </Step>
+
+  <Step title="Set Up the Database">
+    Run the database migrations to create the required tables:
+    
+    1. Install the Supabase CLI:
+       ```bash
+       npm install -g supabase
+       ```
+    
+    2. Link your project:
+       ```bash
+       supabase link --project-ref your_project_ref
+       ```
+    
+    3. Apply migrations:
+       ```bash
+       supabase db push
+       ```
+    
+    Alternatively, you can manually run the SQL from `supabase/migrations/20260218_initial_schema.sql` in your Supabase SQL editor.
+  </Step>
+
+  <Step title="Start the Development Server">
+    Run the Next.js development server:
+    
+    ```bash
+    npm run dev
+    ```
+    
+    Open [http://localhost:3000](http://localhost:3000) in your browser to see EpiNeko running!
+  </Step>
+</Steps>
+
+## Verify Your Setup
+
+After completing the setup, verify everything is working:
 
 <AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
+  <Accordion title="Check Database Connection" icon="database">
+    Navigate to your app and try signing up for a new account. If the signup works, your database is connected correctly.
   </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
+  
+  <Accordion title="Test Anime Discovery" icon="search">
+    On the homepage, you should see trending anime loaded from the Jikan API. If you see anime cards, the API integration is working.
+  </Accordion>
+  
+  <Accordion title="Try Library Features" icon="book">
+    Sign in and try adding an anime to your library. Check your library page to confirm it was saved to the database.
   </Accordion>
 </AccordionGroup>
 
-### Step 2: Deploy your changes
+## What's Next?
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
+Now that you have EpiNeko running, explore these guides:
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card
+    title="Authentication"
+    icon="lock"
+    href="/authentication"
+  >
+    Learn how to configure social auth providers
+  </Card>
+  <Card
+    title="Configuration"
+    icon="gear"
+    href="/configuration"
+  >
+    Customize your EpiNeko instance
+  </Card>
+  <Card
+    title="Library Management"
+    icon="list"
+    href="/features/library-management"
+  >
+    Understand the library tracking system
+  </Card>
+  <Card
+    title="Deployment"
+    icon="cloud"
+    href="/development/deployment"
+  >
+    Deploy EpiNeko to production
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Module not found errors" icon="triangle-exclamation">
+    Make sure you've installed all dependencies:
+    ```bash
+    rm -rf node_modules package-lock.json
+    npm install
+    ```
+  </Accordion>
+  
+  <Accordion title="Supabase connection errors" icon="database">
+    Verify your environment variables are set correctly:
+    - Check that `.env.local` exists in the root directory
+    - Ensure your Supabase URL and anon key are correct
+    - Restart the dev server after changing environment variables
+  </Accordion>
+  
+  <Accordion title="Jikan API rate limit errors" icon="circle-exclamation">
+    The Jikan API has rate limits. If you see 429 errors:
+    - Wait a few seconds between requests
+    - The app includes automatic caching to reduce API calls
+    - Consider implementing a longer cache duration in `src/services/jikan.ts`
+  </Accordion>
+  
+  <Accordion title="Build errors" icon="code">
+    If you encounter TypeScript or build errors:
+    ```bash
+    npm run build
+    ```
+    This will show you specific errors to fix.
+  </Accordion>
+</AccordionGroup>
+
+## Need Help?
+
+If you run into issues:
+
+- Check the [Configuration Guide](/configuration) for detailed setup instructions
+- Review the [Environment Variables](/development/environment-variables) documentation
+- Visit the [GitHub repository](https://github.com/devperez08/platform-list-anime) for issues and discussions
